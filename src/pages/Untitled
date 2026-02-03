@@ -1,0 +1,9 @@
+Update the navbar behavior to work like Slack:
+
+- Navbar should NOT be fixed permanently.
+- When the user scrolls down, the navbar should smoothly slide up and hide.
+- When the user scrolls up, the navbar should smoothly slide down and reappear.
+- Use smooth transition and easing (no sudden jumps).
+- Add subtle shadow or blur when navbar is visible to separate it from content.
+- The animation should feel lightweight and premium, similar to Slack web app.
+- Ensure it works well on both desktop and mobile.
