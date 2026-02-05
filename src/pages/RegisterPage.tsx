@@ -11,18 +11,6 @@ export function RegisterPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-              {/* Illustration – small, content-focused */}
-              <div className="hidden lg:block flex-shrink-0 w-full max-w-[240px] xl:max-w-[280px]">
-                <img
-                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&q=80"
-                  alt="Team collaboration and growth"
-                  className="rounded-lg shadow-md w-full h-auto object-cover max-h-[280px]"
-                  loading="lazy"
-                  width="280"
-                  height="187"
-                />
-              </div>
-
               {/* Register Form */}
               <div className="w-full max-w-md">
                 <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100">

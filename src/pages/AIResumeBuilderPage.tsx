@@ -333,29 +333,94 @@ export function AIResumeBuilderPage() {
         </div>
       </section>
 
-      {/* Company Logos */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* Company Logos - Infinite horizontal marquee */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-16">
             Get Hired by Leading Companies
           </h2>
 
-          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-8 items-center justify-items-center opacity-60">
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/adobe.png" alt="Adobe" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/amazon.png" alt="Amazon" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/google.png" alt="Google" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/microsoft.png" alt="Microsoft" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/linkedin.png" alt="LinkedIn" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/coinbase.png" alt="Coinbase" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/Goldmansachs.png" alt="Goldman Sachs" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/Intuit_Logo.svg.png" alt="Intuit" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/flipkart.png" alt="Flipkart" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/Qualcomm-Logo.svg.png" alt="Qualcomm" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/oracle.png" alt="Oracle" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/asana.png" alt="Asana" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/atlassian.png" alt="Atlassian" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-            <img src="https://d2j76ywntvtg3n.cloudfront.net/edubot/zomato.png" alt="Zomato" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
-          </div>
+          {(() => {
+            const COMPANY_LOGOS = [
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/adobe.png', alt: 'Adobe' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/amazon.png', alt: 'Amazon' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/google.png', alt: 'Google' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/microsoft.png', alt: 'Microsoft' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/linkedin.png', alt: 'LinkedIn' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/coinbase.png', alt: 'Coinbase' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/Goldmansachs.png', alt: 'Goldman Sachs' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/Intuit_Logo.svg.png', alt: 'Intuit' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/flipkart.png', alt: 'Flipkart' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/Qualcomm-Logo.svg.png', alt: 'Qualcomm' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/oracle.png', alt: 'Oracle' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/asana.png', alt: 'Asana' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/atlassian.png', alt: 'Atlassian' },
+              { src: 'https://d2j76ywntvtg3n.cloudfront.net/edubot/zomato.png', alt: 'Zomato' },
+            ];
+            const mid = Math.ceil(COMPANY_LOGOS.length / 2);
+            const ROW_1_LOGOS = COMPANY_LOGOS.slice(0, mid);
+            const ROW_2_LOGOS = COMPANY_LOGOS.slice(mid);
+            const LogosRow = ({
+              logos,
+              prefix,
+              animClass,
+            }: {
+              logos: typeof COMPANY_LOGOS;
+              prefix: string;
+              animClass: string;
+            }) => (
+              <div
+                className="flex overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+                aria-label="Company logos"
+              >
+                <div
+                  className={`flex ${animClass}`}
+                  style={{
+                    width: 'max-content',
+                    animation: 'companyLogosMarquee 45s linear infinite',
+                  }}
+                >
+                  <div className="flex items-center gap-12 sm:gap-16 shrink-0 px-4">
+                    {logos.map((logo) => (
+                      <img
+                        key={`${prefix}-a-${logo.alt}`}
+                        src={logo.src}
+                        alt={logo.alt}
+                        className="h-8 sm:h-10 object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
+                      />
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-12 sm:gap-16 shrink-0 px-4">
+                    {logos.map((logo) => (
+                      <img
+                        key={`${prefix}-b-${logo.alt}`}
+                        src={logo.src}
+                        alt={logo.alt}
+                        className="h-8 sm:h-10 object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+            return (
+              <>
+                <div className="flex flex-col gap-8 md:gap-10">
+                  <LogosRow logos={ROW_1_LOGOS} prefix="row1" animClass="company-logos-marquee-track" />
+                  <LogosRow logos={ROW_2_LOGOS} prefix="row2" animClass="company-logos-marquee-track" />
+                </div>
+                <style>{`
+                  .company-logos-marquee-track { will-change: transform; }
+                  .company-logos-marquee-track:hover,
+                  .company-logos-marquee-track:focus-within { animation-play-state: paused !important; }
+                  @keyframes companyLogosMarquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-50%); }
+                  }
+                `}</style>
+              </>
+            );
+          })()}
         </div>
       </section>
 

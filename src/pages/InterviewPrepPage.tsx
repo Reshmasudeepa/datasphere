@@ -30,7 +30,7 @@ const avatars = [
 ];
 export function InterviewPrepPage() {
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50">
+        <div className="min-h-screen bg-gradient-to-br from-white via-sky-50/50 to-blue-50/30">
             <Header />
 
             <style>{`
@@ -47,10 +47,10 @@ export function InterviewPrepPage() {
           to { opacity: 1; transform: translateX(0); }
         }
         .glass-card {
-          background: rgba(255, 255, 255, 0.7);
+          background: rgba(255, 255, 255, 0.9);
           backdrop-filter: blur(10px);
           -webkit-backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.3);
+          border: 1px solid rgba(255, 255, 255, 0.6);
         }
         .float-animation {
           animation: float 3s ease-in-out infinite;
@@ -67,9 +67,9 @@ export function InterviewPrepPage() {
             <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
                 {/* Animated Background Elements */}
                 <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-20 right-20 w-96 h-96 bg-indigo-400/20 rounded-full blur-3xl"></div>
-                    <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl"></div>
+                    <div className="absolute top-20 left-10 w-72 h-72 bg-sky-200/30 rounded-full blur-3xl"></div>
+                    <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-200/25 rounded-full blur-3xl"></div>
+                    <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-sky-100/40 rounded-full blur-3xl"></div>
                 </div>
 
                 <div className="max-w-7xl mx-auto relative z-10">
@@ -197,7 +197,7 @@ export function InterviewPrepPage() {
             </section>
 
             {/* Features Section - Card UI Trend */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 relative bg-white/40">
                 <div className="max-w-7xl mx-auto">
                     {/* Section Header with Bold Typography */}
                     <div className="text-center mb-16">
@@ -240,7 +240,7 @@ export function InterviewPrepPage() {
                                     { icon: BarChart2, label: 'Performance Metrics' },
                                     { icon: Target, label: 'Custom Questions' }
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-center gap-3 p-3 bg-white/50 rounded-xl border border-gray-200">
+                                    <div key={i} className="flex items-center gap-3 p-3 bg-white/80 rounded-xl border border-gray-100">
                                         <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
                                             <item.icon className="w-4 h-4 text-blue-600" />
                                         </div>
@@ -357,7 +357,7 @@ export function InterviewPrepPage() {
             </section> */}
 
             {/* Social Proof Section with Modern Cards */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-sky-50/30">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-5xl font-black text-gray-900 mb-4">
@@ -401,7 +401,7 @@ export function InterviewPrepPage() {
                 <div className="max-w-5xl mx-auto">
                     <div className="relative overflow-hidden rounded-[3rem] p-12 md:p-16 text-center">
                         {/* Gradient Background */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700"></div>
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-indigo-400 to-purple-500"></div>
 
                         {/* Pattern Overlay */}
                         <div className="absolute inset-0 opacity-10">

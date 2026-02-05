@@ -4,6 +4,7 @@ import { DailyJobUpdatesPage } from './pages/DailyJobUpdatesPage';
 import { AIResumeBuilderPage } from './pages/AIResumeBuilderPage';
 import AIMockInterviewPage from './pages/AIMockInterviewPage';
 import { InterviewPrepPage } from './pages/InterviewPrepPage';
+import LiveInterviewAIAssistantPage from './pages/LiveInterviewAIAssistantPage';
 import { InternshipPage } from './pages/InternshipPage';
 import { JourneyPage } from './pages/JourneyPage';
 import { KnowYourselfPage } from './pages/KnowYourselfPage';
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/services/ai-resume-builder" element={<AIResumeBuilderPage />} />
         <Route path="/services/ai-mock-interview" element={<AIMockInterviewPage />} />
         <Route path="/services/interview-prep" element={<InterviewPrepPage />} />
+        <Route path="/services/live-interview-ai-assistant" element={<LiveInterviewAIAssistantPage   />} />
         <Route path="/internship" element={<InternshipPage />} />
         <Route path="/journey" element={<JourneyPage />} />
         <Route path="/features" element={<FeaturesPage />} />
